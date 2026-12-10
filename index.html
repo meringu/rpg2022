@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
     <title>RPG2022</title>
     <style>
+        html,
         body {
+            height: 100%;
             margin: 0px;
             display: flex;
             overflow: hidden;
@@ -16,11 +18,28 @@
             touch-action: none;
         }
     </style>
+    <link data-trunk rel="rust" data-wasm-opt="z" />
     <link data-trunk rel="copy-dir" href="assets" />
     <link data-trunk rel="copy-file" href="CNAME" />
 </head>
 
 <body>
+    <script>
+        // browsers keep audio suspended until the player interacts with the page
+        (() => {
+            const contexts = [];
+            window.AudioContext = new Proxy(window.AudioContext, {
+                construct(target, args) {
+                    const context = new target(...args);
+                    contexts.push(context);
+                    return context;
+                },
+            });
+            for (const type of ["pointerdown", "keydown"]) {
+                document.addEventListener(type, () => contexts.forEach((c) => c.resume()));
+            }
+        })();
+    </script>
 </body>
 
 </html>

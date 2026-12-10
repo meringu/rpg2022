@@ -1,14 +1,14 @@
 use bevy::prelude::*;
-use bevy_kira_audio::Audio;
+use bevy_kira_audio::{Audio, AudioControl};
 
 pub struct MusicPlugin;
 
 impl Plugin for MusicPlugin {
-    fn build(&self, app: &mut AppBuilder) {
-        app.add_startup_system(setup.system());
+    fn build(&self, app: &mut App) {
+        app.add_systems(Startup, setup);
     }
 }
 
 fn setup(asset_server: Res<AssetServer>, audio: Res<Audio>) {
-    audio.play_looped(asset_server.load("sound/theme.ogg"));
+    audio.play(asset_server.load("sound/theme.ogg")).looped();
 }

@@ -1,43 +1,30 @@
 use super::{MAP_HEIGHT, MAP_WIDTH, SPRITE_SIZE};
 use bevy::prelude::*;
-use rand::Rng;
+use rand::RngExt;
 
 const SPRITE_GRASS: &str = "textures/tiles/grass.png";
 const SPRITE_TUFT: &str = "textures/tiles/tuft.png";
 
-pub fn setup(
-    mut commands: Commands,
-    asset_server: Res<AssetServer>,
-    mut materials: ResMut<Assets<ColorMaterial>>,
-) {
-    let mut rng = rand::thread_rng();
+pub fn setup(mut commands: Commands, asset_server: Res<AssetServer>) {
+    let mut rng = rand::rng();
 
-    let grass_handle = materials.add(asset_server.load(SPRITE_GRASS).into());
-    let tuft_handle = materials.add(asset_server.load(SPRITE_TUFT).into());
+    let grass_handle: Handle<Image> = asset_server.load(SPRITE_GRASS);
+    let tuft_handle: Handle<Image> = asset_server.load(SPRITE_TUFT);
 
     for x in 0..(MAP_WIDTH / SPRITE_SIZE) as u32 {
         for y in 0..(MAP_HEIGHT / SPRITE_SIZE) as u32 {
-            let transform = Transform {
-                translation: Vec3::new(
-                    (x as f32 + 0.5) * SPRITE_SIZE as f32,
-                    (y as f32 + 0.5) * SPRITE_SIZE as f32,
-                    0.0,
-                ),
-                ..Default::default()
-            };
+            let position = Vec2::new(x as f32 + 0.5, y as f32 + 0.5) * SPRITE_SIZE;
 
-            commands.spawn().insert_bundle(SpriteBundle {
-                material: grass_handle.clone(),
-                transform,
-                ..Default::default()
-            });
+            commands.spawn((
+                Sprite::from_image(grass_handle.clone()),
+                Transform::from_translation(position.extend(0.0)),
+            ));
 
-            if rng.gen_range(0..5) == 0 {
-                commands.spawn().insert_bundle(SpriteBundle {
-                    material: tuft_handle.clone(),
-                    transform,
-                    ..Default::default()
-                });
+            if rng.random_range(0..5) == 0 {
+                commands.spawn((
+                    Sprite::from_image(tuft_handle.clone()),
+                    Transform::from_translation(position.extend(0.1)),
+                ));
             }
         }
     }

@@ -10,8 +10,7 @@ pub const MAP_HEIGHT: f32 = 32.0 * SPRITE_SIZE;
 pub struct MapPlugin;
 
 impl Plugin for MapPlugin {
-    fn build(&self, app: &mut AppBuilder) {
-        app.add_startup_system(objects::setup.system())
-            .add_startup_system(tiles::setup.system());
+    fn build(&self, app: &mut App) {
+        app.add_systems(Startup, (objects::setup, tiles::setup));
     }
 }
