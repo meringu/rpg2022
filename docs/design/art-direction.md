@@ -66,9 +66,10 @@ How it's made, so it can be redone or extended:
 
 Open points:
 
-- The new teepees are busier and darker than the originals, even after lifting their reds a step. The
-  double teepee is the weakest sprite now. Options: keep the originals recoloured, or spend a few more
-  generations on another try.
+- The single teepee, tree and rock are now redrawn at the elf's scale (32×40, 32×48, 16×16). The double
+  teepee, mine entrance and eyeball are still the larger, busier versions: their small redraws came out as
+  mush, so they need another try.
+- The house and elf still need a proper cleanup; the house also needs to shrink to the new scale.
 - Grass is one tile repeated, so the pattern shows. Step 3 adds variants.
 
 ## 3. Size rules
@@ -84,16 +85,20 @@ The mock is built from the game's real files at their real sizes, with the groun
 tilesets' corner rules. Before this change the doors were shorter than the hero and the eyeball was as big
 as a house.
 
+**Same pixel scale everywhere.** Everything is drawn at the elf's density: a 16×32 person, so a tree is
+about 32×48 and a teepee 32×40. Fewer pixels keeps things plain; most of the busy look came from objects
+drawn at twice the detail of the characters.
+
 | Thing | Size | Notes |
 |---|---|---|
 | Grid | 16 px | Maps, collisions and paths snap to it. 15 rows tall on screen. |
 | Ground tiles | 16×16 | Drawn as LDtk auto-tile sets. The 32 px tiles become 2×2 blocks. |
 | People | 16×32 frame | Body about 24 px tall, feet on the bottom row. Curators fill the full 32: they are tall. 4 directions × 4 walking frames. |
 | Doors | 16×24 or 32×24 | Taller than people, always. |
-| Houses | 64–96 wide, 64–80 tall | Footprint a multiple of 16. |
-| Trees | 32–48 wide, 48–80 tall | Trunk base one tile. |
+| Houses | 48–64 wide, 40–56 tall | Footprint a multiple of 16. Henry's house (80×64) is too big and too detailed for this scale and needs a redraw. |
+| Trees | 32 wide, 48 tall | Trunk base one tile. |
 | Items and icons | 16×16 | The 2012 icons are already this size. |
-| Small enemies | 24×24 | Rats, cats, slimes. |
+| Small enemies | 16×16 to 24×24 | Rats, cats, slimes. |
 | Medium enemies | 32×32 | Boars, the eyeball (redrawn from 49×64). |
 | Large enemies | 48×48 | Golems, Curator guards in armour. |
 | Bosses | 96×96 or more | Fill a third of the screen height. |

@@ -32,6 +32,24 @@ def swap(im, pairs):
     out.putdata([table.get(p, p) for p in im.getdata()])
     return out
 
+def strip_ground(im, cut=34, extend=2):
+    """Remove the ground patch PixelLab drew under the tree: drop everything from row `cut` down, repeat
+    the trunk's last row `extend` times, and close it with an ink row. The canvas keeps its size, with the
+    tree moved down to stand on the bottom edge."""
+    w, h = im.size
+    body = im.crop((0, 0, w, cut))
+    last = im.crop((0, cut - 1, w, cut))
+    out = Image.new("RGBA", (w, h))
+    top = h - cut - extend - 1
+    out.alpha_composite(body, (0, top))
+    for i in range(extend):
+        out.alpha_composite(last, (0, top + cut + i))
+    ink = NAMED["ink"] + (255,)
+    for x in range(w):
+        if last.getpixel((x, 0))[3]:
+            out.putpixel((x, h - 1), ink)
+    return out
+
 def save(im, dst):
     path = os.path.join(OUT, dst)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -84,11 +102,10 @@ def pixellab_sprites():
             "mine_entrance.png": "objects/mine_entrance.png", "eyeball.png": "enemies/eyeball.png",
             "sword.png": "items/sword.png", "potion_red.png": "items/potion_red.png",
             "potion_blue.png": "items/potion_blue.png"}
-    lift = {"teepee.png"}  # PixelLab's reds came out too dark for a sunny village
     for src, dst in jobs.items():
         im = recolour(Image.open(os.path.join(ART, "pixellab", src)))
-        if src in lift:
-            im = swap(im, {"wine": "brick", "brick": "flame"})
+        if src == "oak_tree.png":
+            im = strip_ground(im)
         save(im, dst)
     for src, dst in {"Bow.png": "items/bow.png", "Coins_Gold.png": "items/coins.png"}.items():
         save(recolour(Image.open(os.path.join(ART, "2012", src))), dst)

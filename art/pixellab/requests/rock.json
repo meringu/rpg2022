@@ -1,16 +1,14 @@
 {
- "endpoint": "/create-image-bitforge",
+ "endpoint": "/create-image-pixen",
+ "description": "a grey boulder with a little moss Simple low-resolution pixel art at the scale of a 16x32 character, very few pixels, clean flat colours with one shade step, 1px dark outline.",
+ "image_size": {
+  "width": 16,
+  "height": 16
+ },
  "no_background": true,
  "view": "low top-down",
  "direction": "south",
- "outline": "selective outline",
- "shading": "basic shading",
- "detail": "medium detail",
- "negative_description": "background, ground, grass, shadow, text, blurry, gradient, people",
- "description": "a single grey boulder with cracks and a little moss on top Simple cartoon fantasy RPG village style, flat colours with basic shading, clean shapes.",
- "image_size": {
-  "width": 32,
-  "height": 32
- },
- "seed": 11
+ "outline": "single color outline",
+ "detail": "low detail",
+ "seed": 5
 }

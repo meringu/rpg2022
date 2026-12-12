@@ -1,9 +1,9 @@
 {
  "endpoint": "/create-image-pixen",
- "description": "a single round leafy oak tree seen from the front, dark green canopy with lighter green highlights, brown trunk, no ground Simple cartoon fantasy RPG style, clean shapes, 1px dark outline, basic shading, muted colours.",
+ "description": "a round leafy oak tree with a short brown trunk Simple low-resolution pixel art at the scale of a 16x32 character, very few pixels, clean flat colours with one shade step, 1px dark outline.",
  "image_size": {
-  "width": 64,
-  "height": 80
+  "width": 32,
+  "height": 48
  },
  "no_background": true,
  "view": "low top-down",
