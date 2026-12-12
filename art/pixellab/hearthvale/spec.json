@@ -1,0 +1,136 @@
+{
+ "style": "Simple low-resolution pixel art at the scale of a 16x32 character: few pixels, clean flat colour areas with one shade step, 1px dark outline, warm cosy fantasy village, seen from the front and slightly above. No ground, no shadow.",
+ "items": {
+  "cottage_blue": [
+   48,
+   48,
+   "a small log cottage with a blue slate roof, one door, two small windows, a chimney",
+   {
+    "view": "side",
+    "seed": 9,
+    "style": "building_style"
+   }
+  ],
+  "cottage_red": [
+   48,
+   48,
+   "a small whitewashed cottage with a red tiled roof, a wooden door, one round window, flower box",
+   {
+    "view": "side",
+    "seed": 9,
+    "style": "building_style"
+   }
+  ],
+  "inn": [
+   64,
+   56,
+   "a two-storey timber village inn with a hanging tankard sign, warm lit windows, a wide door",
+   {
+    "view": "side",
+    "seed": 5,
+    "style": "building_style"
+   }
+  ],
+  "mayors_hall": [
+   64,
+   56,
+   "a stone village hall with a slate roof, a small clock tower and steps up to a big door",
+   {
+    "view": "side",
+    "seed": 9,
+    "style": "building_style"
+   }
+  ],
+  "smithy": [
+   48,
+   48,
+   "a small open-fronted blacksmith shed with a glowing forge, an anvil and tools on the wall",
+   {
+    "view": "side",
+    "seed": 5,
+    "style": "building_style"
+   }
+  ],
+  "elders_lodge": [
+   48,
+   48,
+   "a large round hide lodge with painted red bands, a smoke hole and a decorated entrance",
+   {
+    "view": "side",
+    "seed": 5,
+    "style": "building_style"
+   }
+  ],
+  "teepee_blue": [
+   32,
+   40,
+   "a teepee tent with blue and cream canvas, wooden poles crossing at the top, a dark entrance"
+  ],
+  "quest_board": [
+   32,
+   32,
+   "a wooden village notice board on two posts with paper notes pinned to it"
+  ],
+  "well": [
+   32,
+   32,
+   "a round stone village well with a little wooden roof, a rope and a bucket"
+  ],
+  "market_stall": [
+   32,
+   32,
+   "a market stall with a striped awning, crates of apples and vegetables"
+  ],
+  "fire_pit": [
+   16,
+   16,
+   "a small campfire ring of stones with logs and a flame"
+  ],
+  "drying_rack": [
+   32,
+   24,
+   "a wooden drying rack with hides and fish hanging on it"
+  ],
+  "barrel": [
+   16,
+   16,
+   "a wooden barrel with iron bands"
+  ],
+  "crate": [
+   16,
+   16,
+   "a small wooden crate"
+  ],
+  "signpost": [
+   16,
+   24,
+   "a wooden signpost with two arrow signs"
+  ],
+  "flowers": [
+   16,
+   16,
+   "a small clump of red and yellow wildflowers"
+  ],
+  "bush": [
+   16,
+   16,
+   "a small round green bush"
+  ],
+  "lamp_post": [
+   16,
+   32,
+   "a wooden lamp post with a glowing lantern"
+  ],
+  "training_dummy": [
+   16,
+   32,
+   "a straw training dummy on a wooden post with a sack head and a painted target"
+  ],
+  "cow": [
+   32,
+   24,
+   "a black and white cow with FOUR eyes in a row on its face, side view, standing"
+  ]
+ },
+ "building_style": "Straight-on front view like a classic 16-bit top-down RPG town: the front wall faces the viewer and the roof is seen from slightly above, NOT isometric, no side wall visible. Simple low-resolution pixel art at the scale of a 16x32 character: few pixels, flat colour areas with one shade step, 1px dark outline. No ground, no shadow."
+}

@@ -147,3 +147,26 @@ is dark blue and teal, and Act 4 is violet and white. The Undercroft is the one 
 4. **Outlines** on tappable things only?
 5. **Moods:** any area that feels wrong?
 6. **Teepees:** the new PixelLab ones, the old ones recoloured, or another try?
+
+## 6. Hearthvale set (batch 1)
+
+New designs for area 1 rather than copies of the old sprites, all at the 16×32 character scale.
+
+![A mock Hearthvale screen at ×2](../images/hearthvale-mock.png)
+
+![Characters: south, west, east, north](../images/hearthvale-characters.png)
+
+![Buildings and props at ×3](../images/hearthvale-props.png)
+
+How they were made (about $0.60 of PixelLab credit for the whole set):
+
+- **Buildings and props:** pixen from text, small canvases (16–64 px). Buildings use the "side" view with a
+  prompt for a straight-on front, and the best of two seeds; the spec records each one's view and seed
+  ([`art/pixellab/hearthvale/spec.json`](../../art/pixellab/hearthvale/spec.json)). Run
+  `python3 tools/art/batch.py <spec>` to make anything missing.
+- **Characters:** PixelLab's character model from a description, 32×32, 8 directions
+  ([`characters.json`](../../art/pixellab/hearthvale/characters.json), `tools/art/characters.py`). Walk
+  cycles come after the designs are approved.
+- `python3 tools/art/build.py` snaps everything to the palette into `assets/textures/hearthvale/`.
+
+Not yet: fences (they need joining tiles), a cobblestone square, and walk animations.

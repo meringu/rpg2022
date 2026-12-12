@@ -1,0 +1,14 @@
+{
+ "style": "Simple low-resolution 16-bit RPG overworld character, small and chunky, about 26 px tall, few pixels, flat colours with one shade step.",
+ "size": 32,
+ "items": {
+  "hero": "a young elf adventurer with pointy ears, messy blond hair, a simple brown tunic, a green scarf and boots",
+  "pip": "a cheerful village teenager, the hero's best friend, red hair, freckles, a blue vest, a wooden practice sword on the back",
+  "bram": "a retired war veteran father, broad shoulders, grey-streaked beard, a scar over one eye, a worn leather coat",
+  "hilde": "a kind innkeeper mother with auburn hair in a bun, an apron over a green dress",
+  "wenna": "a very old village elder woman, white hair, a woven shawl, leaning on a walking stick",
+  "gorrin": "a plump village mayor in a fancy purple coat with a gold chain and a small hat, holding a book, his skin has a faint blue tinge",
+  "guard": "a town guard with an iron helmet, a red tabard and a spear, standing stiffly",
+  "farmer": "an ordinary farmer villager with a straw hat, a plain shirt and trousers"
+ }
+}

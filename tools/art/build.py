@@ -149,6 +149,35 @@ def _strip(tiles):
         out.alpha_composite(t.convert("RGBA"), (i * 16, 0))
     return out
 
+def strip_edge_greens(im, bottom=5, side=3):
+    """Remove bits of grass PixelLab drew around a building: leaf-ramp pixels near the bottom or sides."""
+    greens = {NAMED[n] for n in ("pine", "moss", "leaf", "grass", "spring")}
+    out = im.copy()
+    w, h = im.size
+    for y in range(h):
+        for x in range(w):
+            p = out.getpixel((x, y))
+            if p[3] and p[:3] in greens and (y >= h - bottom or x < side or x >= w - side):
+                out.putpixel((x, y), (0, 0, 0, 0))
+    return out
+
+def area(name):
+    """Every sprite of an area batch (art/pixellab/<name>, and its characters) -> assets/textures/<name>."""
+    folder = os.path.join(ART, "pixellab", name)
+    spec = json.load(open(os.path.join(folder, "spec.json")))["items"]
+    for item, args in spec.items():
+        path = os.path.join(folder, item + ".png")
+        if not os.path.exists(path):
+            continue
+        im = recolour(Image.open(path))
+        if len(args) > 3 and args[3].get("style") == "building_style":
+            im = strip_edge_greens(im)
+        save(im, f"{name}/{item}.png")
+    chars = os.path.join(folder, "characters")
+    if os.path.isdir(chars):
+        for f in sorted(os.listdir(chars)):
+            save(recolour(Image.open(os.path.join(chars, f))), f"{name}/characters/{f}")
+
 def run():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -157,6 +186,7 @@ def run():
     pixellab_sprites()
     tilesets()
     save(recolour(Image.open(os.path.join(ART, "2022", "tiles", "tuft.png")), {"006b46": "moss"}), "tiles/tuft.png")
+    area("hearthvale")
 
 if __name__ == "__main__":
     run()

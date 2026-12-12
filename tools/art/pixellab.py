@@ -1,4 +1,4 @@
-"""Minimal PixelLab client. Token from PIXELLAB_TOKEN (Vault: secret/pixellab, field secret).
+"""Minimal PixelLab client. Token from PIXELLAB_TOKEN, else read from Vault (secret/pixellab, field secret).
 
 python3 pixellab.py <out.png> <json request file>
 Images in the request may be given as {"path": "file.png"}; they are sent as base64.
@@ -19,9 +19,17 @@ def expand(v, base):
         return [expand(x, base) for x in v]
     return v
 
+def token():
+    if "PIXELLAB_TOKEN" not in os.environ:
+        import subprocess
+        env = dict(os.environ, VAULT_TOKEN=subprocess.check_output(["vault-login"], text=True).strip())
+        os.environ["PIXELLAB_TOKEN"] = subprocess.check_output(
+            ["vault", "kv", "get", "-field=secret", "secret/pixellab"], env=env, text=True).strip()
+    return os.environ["PIXELLAB_TOKEN"]
+
 def call(endpoint, body):
     req = urllib.request.Request(API + endpoint, data=json.dumps(body).encode(), method="POST",
-                                 headers={"Authorization": "Bearer " + os.environ["PIXELLAB_TOKEN"],
+                                 headers={"Authorization": "Bearer " + token(),
                                           "Content-Type": "application/json"})
     try:
         return json.load(urllib.request.urlopen(req, timeout=300))
