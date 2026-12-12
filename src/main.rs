@@ -14,7 +14,7 @@ fn main() {
             DefaultPlugins
                 .set(WindowPlugin {
                     primary_window: Some(Window {
-                        title: "RPG2022".to_string(),
+                        title: "Beyond the Wyrmwood".to_string(),
                         // fill the browser window
                         fit_canvas_to_parent: true,
                         ..default()

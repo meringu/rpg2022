@@ -1,9 +1,9 @@
 # Game design brief
 
-Status: **draft for checkpoint 1**. Built from the [2012 brief](original-brief.md). Anything marked
+Status: **approved at checkpoint 1** (2026-12-12). Built from the [2012 brief](original-brief.md). Anything marked
 **(proposed)** is new and open to change; the rest comes from the original.
 
-Working title: **Hearthvale** (proposed; alternatives at the end).
+Title: **Beyond the Wyrmwood**. Hearthvale is the village.
 
 ## 1. The pitch
 
@@ -92,7 +92,7 @@ choose. The tutorial teaches walking, talking and one practice fight with a trai
   - The **Old Mine**, where the "rust golem" is a broken Curator maintenance drone.
 - **Ending:** Bram asks to meet in private and asks you to go past the Wyrmwood (from the original).
 
-### Act 2: "Beyond the Wyrmwood" (~40 min)
+### Act 2: "Into the Wyrmwood" (~40 min)
 - **The forest:** the first real dungeon, eerie, with the strongest enemies so far.
 - **The iron door:** it has blinking lights, and Curators come out while you hide in a bush and hear the
   "compromised, proceed with purging" line (original).
@@ -207,10 +207,11 @@ new music is a decision for later.
 - **Content data:** quests, dialogue, items and enemies kept in data files, so content can grow without code
   changes.
 
-## 12. Questions for checkpoint 1
-1. Do you like the reason for the experiment (the Threshold Test) and iteration 38?
-2. Should Hilde survive and be rescued, or die in the purge as in the original?
-3. Is a third, hidden ending worth the extra work?
-4. Pip, Seven, the Discards: keep, change or cut?
-5. Title: *Hearthvale*, *Iteration 38*, *Beyond the Wyrmwood* or *Generic Quest*?
-6. The forest was "HERP forest". Is *Wyrmwood* fine, and is *Curators* fine for the aliens?
+## 12. Checkpoint 1 decisions (2026-12-12)
+1. The Threshold Test and iteration 38 stay.
+2. Hilde is taken alive in the purge and rescued in Act 3.
+3. All three endings stay, including the hidden one.
+4. Pip, Seven and the Discards stay as written.
+5. Title: *Beyond the Wyrmwood*. *Shadows of Wyrmwood* (a 2025 turn-based roguelike on Steam) has a similar
+   name; Henry accepted that. Act 2 is renamed "Into the Wyrmwood" so it doesn't repeat the title.
+6. *Wyrmwood* and *Curators* stay.

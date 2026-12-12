@@ -20,6 +20,6 @@ jobs:
         with:
           target_branch: gh-pages
           build_dir: dist
-          fqdn: rpg.henare.dev
+          fqdn: beyond-the-wyrmwood.henare.dev
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

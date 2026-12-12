@@ -1,12 +1,14 @@
 # Plan: from prototype to full game
 
+The game is **Beyond the Wyrmwood**, at https://beyond-the-wyrmwood.henare.dev.
+
 Goal: a complete RPG of about 4 hours that plays well on a phone and in a desktop browser, built on this Bevy
 codebase. Each step ends at a checkpoint where Henry reviews the work before the next step starts.
 
 | # | Step | Output | Status |
 |---|------|--------|--------|
-| 1 | Game design brief | [`design/brief.md`](design/brief.md) | **Checkpoint 1: waiting for feedback** |
-| 2 | Art direction | `design/art-direction.md`: the palette, current sprites recoloured to it, a mood image per area, size rules | Not started |
+| 1 | Game design brief | [`design/brief.md`](design/brief.md) | Done: approved 2026-12-12 |
+| 2 | Art direction | `design/art-direction.md`: the palette, current sprites recoloured to it, a mood image per area, size rules | **In progress** |
 | 3 | Full art | Tilesets, characters, enemies, items and interface in batches, with a contact sheet per batch | Not started |
 | 4 | First level | Phone-ready base (touch, scaling, saving), paths, doors, dialogue, quests and combat, all in Hearthvale | Not started |
 | 5 | Rest of the game | One act at a time, each with a playable build | Not started |

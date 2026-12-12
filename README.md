@@ -1,8 +1,8 @@
-# RPG2022
+# Beyond the Wyrmwood
 
-![Clippy](https://github.com/meringu/rpg2022/actions/workflows/clippy_check.yml/badge.svg)
+![Clippy](https://github.com/meringu/beyond-the-wyrmwood/actions/workflows/clippy_check.yml/badge.svg)
 
-Check it out at https://rpg.henare.dev
+Check it out at https://beyond-the-wyrmwood.henare.dev
 
 The plan to grow this into a full game is in [docs/PLAN.md](docs/PLAN.md).
 
