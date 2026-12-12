@@ -4,6 +4,8 @@
 
 Check it out at https://rpg.henare.dev
 
+The plan to grow this into a full game is in [docs/PLAN.md](docs/PLAN.md).
+
 ## Development
 
 ### Prerequisites

@@ -1,0 +1,25 @@
+# Plan: from prototype to full game
+
+Goal: a complete RPG of about 4 hours that plays well on a phone and in a desktop browser, built on this Bevy
+codebase. Each step ends at a checkpoint where Henry reviews the work before the next step starts.
+
+| # | Step | Output | Status |
+|---|------|--------|--------|
+| 1 | Game design brief | [`design/brief.md`](design/brief.md) | **Checkpoint 1: waiting for feedback** |
+| 2 | Art direction | `design/art-direction.md`: the palette, current sprites recoloured to it, a mood image per area, size rules | Not started |
+| 3 | Full art | Tilesets, characters, enemies, items and interface in batches, with a contact sheet per batch | Not started |
+| 4 | First level | Phone-ready base (touch, scaling, saving), paths, doors, dialogue, quests and combat, all in Hearthvale | Not started |
+| 5 | Rest of the game | One act at a time, each with a playable build | Not started |
+
+## Sources
+
+- Original brief: "Game brief [WIP].docx" (2012) in the shared RPG Drive folder. Its text is quoted in
+  [`design/original-brief.md`](design/original-brief.md).
+- The 2010 MonoGame version (`meringu/RPG2010`) has auto-joining paths and fences, doors between maps, NPCs,
+  followers and pathfinding.
+- The shared Drive folder also has 2012 art that never reached either repo: water animations, cliffs,
+  cobblestone, rocks, a rock house and inventory icons. Step 2 brings it in.
+
+## Current art
+
+![Current art at 3x: 2022 above, 2010 below](images/current-art.png)
