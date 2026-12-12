@@ -8,7 +8,7 @@ codebase. Each step ends at a checkpoint where Henry reviews the work before the
 | # | Step | Output | Status |
 |---|------|--------|--------|
 | 1 | Game design brief | [`design/brief.md`](design/brief.md) | Done: approved 2026-12-12 |
-| 2 | Art direction | `design/art-direction.md`: the palette, current sprites recoloured to it, a mood image per area, size rules | **In progress** |
+| 2 | Art direction | [`design/art-direction.md`](design/art-direction.md): the palette, current sprites recoloured to it, a mood image per area, size rules | **Waiting for checkpoint 2** |
 | 3 | Full art | Tilesets, characters, enemies, items and interface in batches, with a contact sheet per batch | Not started |
 | 4 | First level | Phone-ready base (touch, scaling, saving), paths, doors, dialogue, quests and combat, all in Hearthvale | Not started |
 | 5 | Rest of the game | One act at a time, each with a playable build | Not started |
@@ -19,8 +19,9 @@ codebase. Each step ends at a checkpoint where Henry reviews the work before the
   [`design/original-brief.md`](design/original-brief.md).
 - The 2010 MonoGame version (`meringu/RPG2010`) has auto-joining paths and fences, doors between maps, NPCs,
   followers and pathfinding.
-- The shared Drive folder also has 2012 art that never reached either repo: water animations, cliffs,
-  cobblestone, rocks, a rock house and inventory icons. Step 2 brings it in.
+- The shared Drive folder also has 2012 art that never reached either repo. Step 2 brought in the hero,
+  eyeball, rock, rock house, water, cobblestone, cliffs and item icons (originals in `art/2012`). The path
+  and fence tiles stay on Drive; step 3 redraws them as LDtk auto-tiles.
 
 ## Current art
 
