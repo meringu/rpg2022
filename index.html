@@ -1,0 +1,57 @@
+<html>
+
+<head>
+    <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+    <meta content="utf-8" http-equiv="encoding">
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Beyond the Wyrmwood</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0px;
+            display: flex;
+            overflow: hidden;
+        }
+
+        canvas {
+            touch-action: none;
+        }
+    </style>
+    
+<script type="module">
+import init, * as bindings from '/rpg-90ee8f6699db23fd.js';
+
+const wasm = await init({ module_or_path: '/rpg-4ecc3873681ef030_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+    
+    
+<link rel="modulepreload" href="/rpg-90ee8f6699db23fd.js" crossorigin="anonymous" integrity="sha384-Q6xdziLNSSKhcJ3jtiu/J7AlHMBbWBXG0d8+ywDIDlSmNOT1yUbx6X7Bb5XgnJX+"><link rel="preload" href="/rpg-4ecc3873681ef030_bg.wasm" crossorigin="anonymous" integrity="sha384-I4ZoNe6j0WlWaIPQMS1JvLwDC9LbOHjMnubrvvmiQPLp9LvBI0/6/ypltq7n6mfj" as="fetch" type="application/wasm"></head>
+
+<body>
+    <script>
+        // browsers keep audio suspended until the player interacts with the page
+        (() => {
+            const contexts = [];
+            window.AudioContext = new Proxy(window.AudioContext, {
+                construct(target, args) {
+                    const context = new target(...args);
+                    contexts.push(context);
+                    return context;
+                },
+            });
+            for (const type of ["pointerdown", "keydown"]) {
+                document.addEventListener(type, () => contexts.forEach((c) => c.resume()));
+            }
+        })();
+    </script>
+</body>
+
+</html>
