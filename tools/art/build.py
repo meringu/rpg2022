@@ -84,7 +84,7 @@ def pixellab_sprites():
             "mine_entrance.png": "objects/mine_entrance.png", "eyeball.png": "enemies/eyeball.png",
             "sword.png": "items/sword.png", "potion_red.png": "items/potion_red.png",
             "potion_blue.png": "items/potion_blue.png"}
-    lift = {"teepee.png", "double_teepee.png"}  # PixelLab's reds came out too dark for a sunny village
+    lift = {"teepee.png"}  # PixelLab's reds came out too dark for a sunny village
     for src, dst in jobs.items():
         im = recolour(Image.open(os.path.join(ART, "pixellab", src)))
         if src in lift:
