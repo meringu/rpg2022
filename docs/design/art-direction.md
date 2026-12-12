@@ -169,4 +169,19 @@ How they were made (about $0.60 of PixelLab credit for the whole set):
   cycles come after the designs are approved.
 - `python3 tools/art/build.py` snaps everything to the palette into `assets/textures/hearthvale/`.
 
+Checks, run on every batch:
+
+- `python3 tools/art/qc.py <batch folder>` flags sprites cropped at the canvas edge, drawings that don't
+  fill their canvas, and busy ones (more than 24 colours after snapping). Cropped ones are regenerated with
+  another seed.
+- The build trims every sprite to its drawing and stands it on a canvas whose sides are multiples of 16.
+- The mock screen refuses objects standing in water or with overlapping bases
+  (`tools/art/hearthvale_scene.py`).
+- Plain grass, dirt and water cells use 6 variants each (details scattered, some sparse), so the ground
+  doesn't repeat.
+
+Perspective: pixen draws small houses from a corner whatever the prompt says. Wide canvases (64×48) with a
+"long front wall faces the viewer" prompt give straight-on cottages; bigger buildings use the side view.
+Every building in the set is now straight-on.
+
 Not yet: fences (they need joining tiles), a cobblestone square, and walk animations.

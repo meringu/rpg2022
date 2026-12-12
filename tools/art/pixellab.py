@@ -31,10 +31,15 @@ def call(endpoint, body):
     req = urllib.request.Request(API + endpoint, data=json.dumps(body).encode(), method="POST",
                                  headers={"Authorization": "Bearer " + token(),
                                           "Content-Type": "application/json"})
-    try:
-        return json.load(urllib.request.urlopen(req, timeout=300))
-    except urllib.error.HTTPError as e:
-        sys.exit(f"{e.code}: {e.read().decode()[:500]}")
+    for attempt in range(20):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=300))
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < 19:  # too many jobs at once: wait and retry
+                import time
+                time.sleep(10)
+                continue
+            sys.exit(f"{e.code}: {e.read().decode()[:500]}")
 
 if __name__ == "__main__":
     out, reqfile = sys.argv[1], sys.argv[2]

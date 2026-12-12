@@ -132,6 +132,11 @@ def tilesets():
             meta.append({"x": c * 16, "y": r * 16, "corners": t["corners"]})
         save(sheet, f"tiles/{name}.png")
         json.dump(meta, open(os.path.join(OUT, "tiles", name + ".json"), "w"), indent=1)
+        if name == "grass_path":
+            save_variants(sheet, meta, "upper", "tiles/grass_variants.png", 1)
+            save_variants(sheet, meta, "lower", "tiles/dirt_variants.png", 2)
+        else:
+            save_variants(sheet, meta, "lower", "tiles/water_variants.png", 3)
         if name == "grass_path":  # plain grass for today's map: the all-grass tile, 2x2
             # PixelLab made grass the "upper" terrain of this set (dirt is "lower").
             lower = next(m for m in meta if set(m["corners"].values()) == {"upper"})
@@ -141,6 +146,56 @@ def tilesets():
                 for y in (0, 16):
                     grass.alpha_composite(g, (x, y))
             save(grass, "tiles/grass.png")
+
+def variants(tile, n=6, seed=1):
+    """Variants of a plain terrain tile: the same base colour with its small details (connected clusters of
+    non-base pixels) scattered to new places, 1 px clear of the edges so tiles still meet cleanly. Variant 0
+    is the original; the counts run from sparse to the original's density."""
+    import random
+    from collections import Counter
+    w, h = tile.size
+    base = Counter(tile.getdata()).most_common(1)[0][0]
+    seen, clusters = set(), []
+    for y in range(h):
+        for x in range(w):
+            if (x, y) in seen or tile.getpixel((x, y)) == base:
+                continue
+            stack, pts = [(x, y)], []
+            seen.add((x, y))
+            while stack:
+                cx, cy = stack.pop()
+                pts.append((cx, cy, tile.getpixel((cx, cy))))
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        q = (cx + dx, cy + dy)
+                        if 0 <= q[0] < w and 0 <= q[1] < h and q not in seen and tile.getpixel(q) != base:
+                            seen.add(q)
+                            stack.append(q)
+            x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
+            clusters.append([(px - x0, py - y0, c) for px, py, c in pts])
+    rng = random.Random(seed)
+    out = [tile]
+    for i in range(1, n):
+        im = Image.new("RGBA", (w, h), base)
+        count = max(0, round(len(clusters) * i / (n - 1)) - (1 if i < n - 1 else 0))
+        for cl in rng.sample(clusters, min(count, len(clusters))) if clusters else []:
+            cw, ch = max(p[0] for p in cl) + 1, max(p[1] for p in cl) + 1
+            if cw > w - 2 or ch > h - 2:
+                continue
+            ox, oy = rng.randint(1, w - 1 - cw), rng.randint(1, h - 1 - ch)
+            for px, py, c in cl:
+                im.putpixel((ox + px, oy + py), c)
+        out.append(im)
+    return out
+
+def save_variants(sheet, meta, corner, dst, seed):
+    m = next(m for m in meta if set(m["corners"].values()) == {corner})
+    tile = sheet.crop((m["x"], m["y"], m["x"] + 16, m["y"] + 16))
+    vs = variants(tile, seed=seed)
+    strip = Image.new("RGBA", (16 * len(vs), 16))
+    for i, v in enumerate(vs):
+        strip.alpha_composite(v, (16 * i, 0))
+    save(strip, dst)
 
 def _strip(tiles):
     """All tiles side by side, so one tileset snaps with one shared mapping."""
@@ -161,6 +216,17 @@ def strip_edge_greens(im, bottom=5, side=3):
                 out.putpixel((x, y), (0, 0, 0, 0))
     return out
 
+def fit(im):
+    """Trim to the drawing, then pad onto the smallest canvas whose sides are multiples of 16, with at least
+    1 px clear on the left and right, standing on the bottom edge (centred)."""
+    box = im.getchannel("A").getbbox()
+    im = im.crop(box)
+    w = -(-(im.width + 2) // 16) * 16
+    h = -(-im.height // 16) * 16
+    out = Image.new("RGBA", (w, h))
+    out.alpha_composite(im, ((w - im.width) // 2, h - im.height))
+    return out
+
 def area(name):
     """Every sprite of an area batch (art/pixellab/<name>, and its characters) -> assets/textures/<name>."""
     folder = os.path.join(ART, "pixellab", name)
@@ -170,8 +236,10 @@ def area(name):
         if not os.path.exists(path):
             continue
         im = recolour(Image.open(path))
-        if len(args) > 3 and args[3].get("style") == "building_style":
-            im = strip_edge_greens(im)
+        im = im.crop(im.getchannel("A").getbbox())
+        if len(args) > 3 and args[3].get("style", "").endswith("_style"):
+            im = strip_edge_greens(im, bottom=8, side=0)
+        im = fit(im)
         save(im, f"{name}/{item}.png")
     chars = os.path.join(folder, "characters")
     if os.path.isdir(chars):

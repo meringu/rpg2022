@@ -15,15 +15,21 @@ def wang(name):
 
 def ground(cols, rows, path, water):
     """path(x, y) / water(x, y) say what is at each grid vertex."""
+    import random
     gp, wg = wang("grass_path"), wang("water_grass")
+    strip = lambda n: [T(f"tiles/{n}_variants.png").crop((i * 16, 0, i * 16 + 16, 16)) for i in range(6)]
+    var = {"grass": strip("grass"), "dirt": strip("dirt"), "water": strip("water")}
+    pick = lambda kind, x, y: random.Random(x * 7919 + y * 104729).choice(var[kind])
     im = Image.new("RGBA", (cols * 16, rows * 16))
     for y in range(rows):
         for x in range(cols):
             cs = [(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)]
             if any(water(*c) for c in cs):  # water is "lower" in its set, grass "upper"
-                tile = wg[tuple(not water(*c) for c in cs)]
+                key = tuple(not water(*c) for c in cs)
+                tile = pick("water", x, y) if not any(key) else wg[key]
             else:
-                tile = gp[tuple(not path(*c) for c in cs)]  # grass is upper
+                key = tuple(not path(*c) for c in cs)  # grass is upper
+                tile = pick("grass", x, y) if all(key) else pick("dirt", x, y) if not any(key) else gp[key]
             im.alpha_composite(tile, (x * 16, y * 16))
     return im
 
