@@ -1,0 +1,145 @@
+"""Build every game texture in assets/textures/ from the sources in art/.
+
+- art/2022: Henry's house and elf, cleaned up here (palette, grid size, hair shading, a stone footing).
+- art/pixellab: sprites drawn by PixelLab (requests in art/pixellab/requests), snapped to the palette.
+- art/pixellab/tilesets: Wang tilesets (16 px), snapped along the palette's ramps.
+- art/2012: bow and coin icons, still the best we have.
+
+Run: python3 tools/art/build.py
+"""
+import base64, io, json, os, shutil
+from PIL import Image
+from palette import NAMED
+from recolour import recolour, ramp_snap
+from sheets import ROOT
+
+ART = os.path.join(ROOT, "art")
+OUT = os.path.join(ROOT, "assets", "textures")
+
+HERO = {"ffff00": "gold", "fefe00": "gold", "ffebb6": "skin", "aa5500": "timber", "413000": "bark",
+        "412000": "bark", "000000": "ink", "202020": "shadow", "141414": "ink", "4bb0ff": "sky",
+        "cbcbcb": "ash", "828282": "stone", "929292": "stone", "ffffff": "bone"}
+HOUSE = {"000093": "dusk", "000040": "night", "3e3eff": "sky", "00006a": "night", "6a6aff": "ice",
+         "3737ff": "sky", "000000": "ink"}
+
+def px(name):
+    return NAMED[name] + (255,)
+
+def swap(im, pairs):
+    """Swap palette colours, e.g. one step lighter along a ramp."""
+    table = {NAMED[a] + (255,): NAMED[b] + (255,) for a, b in pairs.items()}
+    out = im.copy()
+    out.putdata([table.get(p, p) for p in im.getdata()])
+    return out
+
+def save(im, dst):
+    path = os.path.join(OUT, dst)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    im.save(path)
+
+def shade_hair(frame):
+    """Gold pixels on the lower or right edge of the hair become amber (light from the top left)."""
+    gold, amber = px("gold"), px("amber")
+    out = frame.copy()
+    w, h = frame.size
+    for y in range(h):
+        for x in range(w):
+            if frame.getpixel((x, y)) != gold:
+                continue
+            below = frame.getpixel((x, y + 1)) if y + 1 < h else None
+            right = frame.getpixel((x + 1, y)) if x + 1 < w else None
+            if below != gold or right != gold:
+                out.putpixel((x, y), amber)
+    return out
+
+def elf():
+    """14x25 frames (4 columns: steps; 4 rows: down, left, right, up) -> 16x32 frames with a ground shadow."""
+    src = recolour(Image.open(os.path.join(ART, "2022", "player.png")), HERO)
+    sheet = Image.new("RGBA", (64, 128))
+    for row in range(4):
+        for col in range(4):
+            f = shade_hair(src.crop((col * 14, row * 25, col * 14 + 14, row * 25 + 25)))
+            ox, oy = col * 16 + 1, row * 32 + 3
+            for x in range(3, 11):  # shadow under the feet, one row below the frame's last row
+                sheet.putpixel((ox + x, oy + 25), px("shadow") if 4 <= x <= 9 else (0, 0, 0, 0))
+            sheet.alpha_composite(f, (ox, oy))
+    save(sheet, "player.png")
+
+def house():
+    """76x55 -> 80x64 (grid multiple), with a two-row stone footing and a step at the door."""
+    src = recolour(Image.open(os.path.join(ART, "2022", "house.png")), HOUSE)
+    im = Image.new("RGBA", (80, 64))
+    im.alpha_composite(src, (2, 6))
+    for x in range(3, 77):
+        im.putpixel((x, 61), px("stone") if x % 6 else px("slate"))
+        im.putpixel((x, 62), px("slate"))
+    for x in range(41, 55):  # door step, under the door
+        im.putpixel((x, 61), px("ash"))
+        im.putpixel((x, 62), px("stone"))
+    save(im, "house.png")
+
+def pixellab_sprites():
+    jobs = {"teepee.png": "teepee.png", "double_teepee.png": "double_teepee.png",
+            "oak_tree.png": "oak_tree.png", "rock.png": "objects/rock.png",
+            "mine_entrance.png": "objects/mine_entrance.png", "eyeball.png": "enemies/eyeball.png",
+            "sword.png": "items/sword.png", "potion_red.png": "items/potion_red.png",
+            "potion_blue.png": "items/potion_blue.png"}
+    lift = {"teepee.png", "double_teepee.png"}  # PixelLab's reds came out too dark for a sunny village
+    for src, dst in jobs.items():
+        im = recolour(Image.open(os.path.join(ART, "pixellab", src)))
+        if src in lift:
+            im = swap(im, {"wine": "brick", "brick": "flame"})
+        save(im, dst)
+    for src, dst in {"Bow.png": "items/bow.png", "Coins_Gold.png": "items/coins.png"}.items():
+        save(recolour(Image.open(os.path.join(ART, "2012", src))), dst)
+
+TILESETS = {  # name: (ramp bases, shade step)
+    "grass_path": ({"leaf": "leaf", "wood": "straw"}, 0.12),
+    "water_grass": ({"leaf": "leaf", "sky": "sky", "wood": "timber"}, 0.07),
+}
+
+def tilesets():
+    """Each tileset becomes a 4x4 sheet plus a JSON of each tile's position and corners.
+
+    Terrains: in grass_path, "upper" is grass and "lower" is dirt; in water_grass, "upper" is grass and
+    "lower" is water.
+    """
+    for name, (bases, step) in TILESETS.items():
+        data = json.load(open(os.path.join(ART, "pixellab", "tilesets", name + ".json")))["tileset"]["tiles"]
+        tiles = [Image.open(io.BytesIO(base64.b64decode(t["image"]["base64"]))) for t in data]
+        snapped = ramp_snap(_strip(tiles), bases, step)
+        sheet, meta = Image.new("RGBA", (64, 64)), []
+        for i, t in enumerate(data):
+            r, c = divmod(i, 4)
+            sheet.alpha_composite(snapped.crop((i * 16, 0, i * 16 + 16, 16)), (c * 16, r * 16))
+            meta.append({"x": c * 16, "y": r * 16, "corners": t["corners"]})
+        save(sheet, f"tiles/{name}.png")
+        json.dump(meta, open(os.path.join(OUT, "tiles", name + ".json"), "w"), indent=1)
+        if name == "grass_path":  # plain grass for today's map: the all-grass tile, 2x2
+            # PixelLab made grass the "upper" terrain of this set (dirt is "lower").
+            lower = next(m for m in meta if set(m["corners"].values()) == {"upper"})
+            g = sheet.crop((lower["x"], lower["y"], lower["x"] + 16, lower["y"] + 16))
+            grass = Image.new("RGBA", (32, 32))
+            for x in (0, 16):
+                for y in (0, 16):
+                    grass.alpha_composite(g, (x, y))
+            save(grass, "tiles/grass.png")
+
+def _strip(tiles):
+    """All tiles side by side, so one tileset snaps with one shared mapping."""
+    out = Image.new("RGBA", (16 * len(tiles), 16))
+    for i, t in enumerate(tiles):
+        out.alpha_composite(t.convert("RGBA"), (i * 16, 0))
+    return out
+
+def run():
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    elf()
+    house()
+    pixellab_sprites()
+    tilesets()
+    save(recolour(Image.open(os.path.join(ART, "2022", "tiles", "tuft.png")), {"006b46": "moss"}), "tiles/tuft.png")
+
+if __name__ == "__main__":
+    run()

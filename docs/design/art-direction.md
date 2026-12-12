@@ -1,6 +1,6 @@
 # Art direction
 
-Status: **draft for checkpoint 2**. Questions for Henry are at the end.
+Status: **draft for checkpoint 2**, sprites updated 2026-12-12. Questions for Henry are at the end.
 
 The look stays what it was in 2010–2022: chunky hand-placed pixels, flat colour, a cartoon cast. What changes
 is that every pixel now comes from one fixed palette, and every sprite follows the size rules below, so art
@@ -40,26 +40,36 @@ Rules:
 - Files for drawing tools: [`art/palette/`](../../art/palette) has `.gpl` (Aseprite, GIMP), `.hex`
   (Lospec) and a 32×1 PNG.
 
-## 2. Current sprites, recoloured
+## 2. Sprites so far
 
-Top row of each pair: before. Bottom row: after. This covers all the 2022 sprites and the 2012 art from the
-Drive folder (hero, eyeball, rock, rock house, water, cobblestone, cliffs and item icons).
+Top row of each pair: before. Bottom row: what the game uses now.
 
 ![Before and after](../images/recoloured.png)
 
-The recoloured files are in `assets/textures/` and the game already uses them. Originals are kept in
-[`art/2012`](../../art/2012) and [`art/2022`](../../art/2022). `python3 tools/art/import_.py` redoes the
-mapping (nearest colour, with hand fixes where it chose wrong, such as the olive rock becoming grey stone).
+- **Henry's house and elf** are kept and cleaned up by hand rules: on the palette, the elf in 16×32 frames
+  with shaded hair and a ground shadow, the house padded to 80×64 with a stone footing and a door step.
+- **Everything else is new**, drawn by [PixelLab](https://www.pixellab.ai) and snapped to the palette: the
+  teepees, oak tree, rock, a mine entrance (replacing the rock house), the eyeball at 32×32, and the sword
+  and potion icons. The 2012 bow and coins stay, because PixelLab's 16 px attempts were worse.
+- **Ground** is two 16 px Wang tilesets from PixelLab: grass with dirt paths, and water with grassy banks.
+  Each tile's corners are in a JSON file next to the sheet, so paths and shores join up automatically. This
+  replaces the 2012 path, fence, water, cobblestone and cliff tiles.
 
-What changed:
+How it's made, so it can be redone or extended:
 
-- The saturated 2012 blue roofs, lime grass and cyan water become muted `dusk`/`sky` roofs, `leaf` grass and
-  `sky`/`ice` water.
-- Black outlines become `ink`, a very dark purple, which is softer on screen.
-- Tree canopies use the dark end of the green ramp so they stand out from the grass.
+- `tools/art/pixellab.py` calls PixelLab with a request file; the requests used are in
+  [`art/pixellab/requests`](../../art/pixellab/requests) and the raw results in `art/pixellab/`.
+  Objects come from its **pixen** model (cleanest shapes), small icons from **bitforge** with the palette
+  forced. The token is in Vault at `secret/pixellab`.
+- `python3 tools/art/build.py` builds every file in `assets/textures/` from `art/`: nearest palette colour
+  for sprites, and a ramp-aware snap for tiles, which keeps small highlights such as water ripples.
 
-The 2012 path and fence tiles (about 60 files, one per joining case) are left on Drive. LDtk's auto-tile
-rules need a different layout, so step 3 redraws them in the palette.
+Open points:
+
+- The new teepees are busier and darker than the originals, even after lifting their reds a step. The
+  double teepee is the weakest sprite now. Options: keep the originals recoloured, or spend a few more
+  generations on another try.
+- Grass is one tile repeated, so the pattern shows. Step 3 adds variants.
 
 ## 3. Size rules
 
@@ -70,8 +80,9 @@ with pixels of another size. (The camera currently allows ×1.5; step 4 changes 
 
 ![A mock screen at 480×270 on the 16 px grid, shown at ×2](../images/screen-mock.png)
 
-The mock uses today's sprites at their real sizes, and it shows what's wrong: doors are shorter than the
-hero, the eyeball is as big as a house, and the hero is hard to see on cobblestone. The rules fix that.
+The mock is built from the game's real files at their real sizes, with the ground laid out by the
+tilesets' corner rules. Before this change the doors were shorter than the hero and the eyeball was as big
+as a house.
 
 | Thing | Size | Notes |
 |---|---|---|
@@ -127,7 +138,7 @@ is dark blue and teal, and Act 4 is violet and white. The Undercroft is the one 
 1. **Palette:** keep Wyrmwood 32 as is, or change any colours? (A ramp can be added later, but each one
    added makes the whole game a little less unified.)
 2. **Tech teal as a clue:** keep teal out of Act 1 apart from Curator-made things?
-3. **Scale:** 16 px grid, people in 16×32 frames, 270 px tall screen. This keeps the 2012 hero's size and
-   means houses and the eyeball get redrawn. Alright?
+3. **Scale:** 16 px grid, people in 16×32 frames, 270 px tall screen, as in the mock. Alright?
 4. **Outlines** on tappable things only?
 5. **Moods:** any area that feels wrong?
+6. **Teepees:** the new PixelLab ones, the old ones recoloured, or another try?

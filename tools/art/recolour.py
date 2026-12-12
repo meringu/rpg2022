@@ -45,3 +45,48 @@ def colours(im):
 if __name__ == "__main__":
     for f in sys.argv[1:]:
         print(f, colours(Image.open(f)).most_common())
+
+
+def ramp_of(c):
+    from palette import RAMPS, hex_rgb
+    n = nearest(c)
+    for ramp, cols in RAMPS.items():
+        for i, (_, h) in enumerate(cols):
+            if hex_rgb(h) == n:
+                return ramp, i
+    raise ValueError(c)
+
+def ramp_snap(im, bases=None, step=0.07, nudge=0.015):
+    """Snap to the palette keeping relative shades.
+
+    Each colour joins the ramp nearest to it. Within a ramp, the most common source colour goes to
+    bases[ramp] (a palette name), and every other colour moves along the ramp by its lightness
+    difference from that colour: one step per `step` of OKLab lightness, and at least one step if it
+    differs by more than `nudge`, so subtle highlights like ripples survive.
+    Ramps not in `bases` put their most common colour on its nearest palette colour.
+    """
+    from collections import Counter
+    from palette import RAMPS, NAMED, hex_rgb
+    im = im.convert("RGBA")
+    counts = Counter(p[:3] for p in im.getdata() if p[3] >= 128)
+    groups = {}
+    for c, n in counts.items():
+        groups.setdefault(ramp_of(c)[0], []).append((n, c))
+    mapping = {}
+    for ramp, members in groups.items():
+        names = [name for name, _ in RAMPS[ramp]]
+        base = max(members)[1]
+        if bases is None or ramp not in bases:
+            bi = ramp_of(base)[1]
+        else:
+            bi = names.index(bases[ramp])
+        lb = oklab(base)[0]
+        for _, c in members:
+            d = oklab(c)[0] - lb
+            k = round(d / step)
+            if k == 0 and abs(d) > nudge:
+                k = 1 if d > 0 else -1
+            mapping[c] = NAMED[names[max(0, min(len(names) - 1, bi + k))]]
+    out = Image.new("RGBA", im.size)
+    out.putdata([(mapping[p[:3]] + (255,)) if p[3] >= 128 else (0, 0, 0, 0) for p in im.getdata()])
+    return out

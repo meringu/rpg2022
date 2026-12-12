@@ -54,18 +54,24 @@ def tile(im, n=3):
     return out
 
 def before_after():
-    from import_ import JOBS
-    A = lambda p: Image.open(os.path.join(ROOT, "art", p))
-    B = lambda p: Image.open(os.path.join(ROOT, "assets", "textures", p))
-    groups = [JOBS[:7], JOBS[7:11], JOBS[11:17], JOBS[17:]]
+    """Old sprites (top of each pair) and what replaced them (bottom)."""
+    A = lambda p: Image.open(os.path.join(ROOT, "art", p)).convert("RGBA")
+    B = lambda p: Image.open(os.path.join(ROOT, "assets", "textures", p)).convert("RGBA")
+    pairs = [
+        [("2022/player.png", "player.png"), ("2022/house.png", "house.png"), ("2022/teepee.png", "teepee.png"),
+         ("2022/double_teepee.png", "double_teepee.png"), ("2022/oak_tree.png", "oak_tree.png")],
+        [("2012/Rock1.png", "objects/rock.png"), ("2012/RockHouse1.png", "objects/mine_entrance.png"),
+         ("2012/EyeBall.png", "enemies/eyeball.png"), ("2012/Sword.png", "items/sword.png"),
+         ("2012/Bow.png", "items/bow.png"), ("2012/Coins_Gold.png", "items/coins.png"),
+         ("2012/Potion_Red.png", "items/potion_red.png"), ("2012/Potion_Blue.png", "items/potion_blue.png")],
+    ]
     rows = []
-    for g in groups:
-        prep = lambda im, dst: tile(im, 2) if dst.startswith("tiles/") and im.width <= 32 else im
-        rows.append(row([scale(prep(A(s), d), 3) for s, d, _ in g]))
-        rows.append(row([scale(prep(B(d), d), 3) for s, d, _ in g]))
+    for g in pairs:
+        rows.append(row([scale(A(a), 3) for a, _ in g]))
+        rows.append(row([scale(B(b), 3) for _, b in g]))
     return column(rows, gap=8)
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    scale(swatch(), 1).save(os.path.join(OUT, "palette.png"))
+    swatch().save(os.path.join(OUT, "palette.png"))
     before_after().save(os.path.join(OUT, "recoloured.png"))

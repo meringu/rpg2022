@@ -1,0 +1,14 @@
+{
+ "endpoint": "/create-image-pixen",
+ "description": "exactly two teepee tents side by side, overlapping slightly, dark red and cream canvas, wooden poles crossing at the tops, dark entrances, no ground Simple cartoon fantasy RPG style, clean shapes, 1px dark outline, basic shading, muted colours.",
+ "image_size": {
+  "width": 96,
+  "height": 64
+ },
+ "no_background": true,
+ "view": "low top-down",
+ "direction": "south",
+ "outline": "single color outline",
+ "detail": "low detail",
+ "seed": 5
+}

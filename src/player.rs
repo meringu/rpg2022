@@ -15,7 +15,9 @@ const OFFSET_UP: usize = 3 * STEPS;
 const SPRITE_SHEET: &str = "textures/player.png";
 pub const SPRITE_WIDTH: f32 = 12.0;
 pub const SPRITE_HEIGHT: f32 = 23.0;
-pub const SPRITE_SHEET_PADDING: f32 = 1.0;
+// Each frame of the sheet is 16x32 with the body centred in it.
+const FRAME_WIDTH: u32 = 16;
+const FRAME_HEIGHT: u32 = 32;
 
 const STEP_DURATION_SECONDS: f32 = 0.15;
 
@@ -42,10 +44,7 @@ fn setup(
     mut layouts: ResMut<Assets<TextureAtlasLayout>>,
 ) {
     let layout = layouts.add(TextureAtlasLayout::from_grid(
-        UVec2::new(
-            (SPRITE_WIDTH + SPRITE_SHEET_PADDING * 2.0) as u32,
-            (SPRITE_HEIGHT + SPRITE_SHEET_PADDING * 2.0) as u32,
-        ),
+        UVec2::new(FRAME_WIDTH, FRAME_HEIGHT),
         STEPS as u32,
         4,
         None,

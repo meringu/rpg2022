@@ -1,0 +1,14 @@
+{
+ "endpoint": "/create-image-pixen",
+ "description": "a single tall teepee tent seen from the front, dark red and cream canvas with a painted red band, wooden poles crossing at the top, open dark triangular entrance at the bottom centre, no ground Simple cartoon fantasy RPG style, clean shapes, 1px dark outline, basic shading, muted colours.",
+ "image_size": {
+  "width": 48,
+  "height": 64
+ },
+ "no_background": true,
+ "view": "low top-down",
+ "direction": "south",
+ "outline": "single color outline",
+ "detail": "low detail",
+ "seed": 5
+}
